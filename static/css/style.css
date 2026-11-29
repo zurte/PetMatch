@@ -34,6 +34,7 @@ body{
     background-image: url("../img/animais.jpg");
     background-size: cover;
     background-position: center;
+    background-attachment: fixed;
 }
 input, textarea, select {
     cursor: url("../img/pata_esquerda.png") 12 12, text;
@@ -52,6 +53,9 @@ q:before, q:after {
 table {
     border-collapse: collapse;
     border-spacing: 0;
+}
+*button{
+    border-radius: 12px;
 }
 /*Form*/
 #formulario_usuario {
@@ -81,9 +85,42 @@ button#redirecionar{
 .navbar ul{
     display: flex;
     flex-direction: row;
-    gap: 705px;
+    gap: 1210px;
 }
 navbar li[adocao]{
     height: 250px;
     width: 250px;
 }
+.card-animal img{
+    border-radius: 12px;
+    max-width: 100%;
+    height: fit-content;
+}
+.card-animal h3{
+    text-align: center;
+    font-size: larger;
+}
+.card-animal h2{
+    font-size: medium;
+    background-color: transparent;
+}
+.card-animal h3{
+    font-size: medium;
+    background-color: transparent;
+}
+.card-animal p{
+    font-size: medium;
+    background-color: transparent;
+}    
+.card-animal button[type="submit"]{
+    width: 100%;
+}
+.sessao-especie h2{
+    background-color: white;
+    text-align: center;
+    font-size: larger;
+}
+h2, h3, p{
+    background-color: gray;
+}
+/*Detalhes animal*/
