@@ -57,6 +57,13 @@ table {
 *button{
     border-radius: 12px;
 }
+/*Botões Blog*/
+button [href="/doacao"]{
+    padding: 20px;
+    background: transparent;
+    border: none;
+   
+}
 /*Form*/
 #formulario_usuario {
     background-color: white;
@@ -87,7 +94,7 @@ button#redirecionar{
     flex-direction: row;
     gap: 1210px;
 }
-navbar li[adocao]{
+.navbar li[adocao]{
     height: 250px;
     width: 250px;
 }
@@ -95,6 +102,7 @@ navbar li[adocao]{
     border-radius: 12px;
     max-width: 100%;
     height: fit-content;
+    width:fit-content;
 }
 .card-animal h3{
     text-align: center;
@@ -105,7 +113,7 @@ navbar li[adocao]{
     background-color: transparent;
 }
 .card-animal h3{
-    font-size: medium;
+    font-size: xx-large;
     background-color: transparent;
 }
 .card-animal p{
@@ -120,7 +128,12 @@ navbar li[adocao]{
     text-align: center;
     font-size: larger;
 }
-h2, h3, p{
+.Index h2, h3, p{
     background-color: gray;
+    font-size: medium;
 }
 /*Detalhes animal*/
+.conteiner-animal{
+    display: flex;
+    
+}   
