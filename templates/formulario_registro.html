@@ -2,12 +2,10 @@
 <html lang="pt-BR">
     <head>
         <meta charset="UTF-8">
-        <title>Formulário com Flask</title>
+        <title>Registro de Usuário</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     </head>
     <body>
-        <h1>Cadastro de Usuário</h1>
-        <!-- O método POST envia os dados de forma segura ao servidor -->
         <form id="formulario_usuario" action="/adicionar_usuario" method="POST">
             <label for="nome">Nome:</label><br>
             <input type="text" id="nome" name="nome"  required><br><br>
@@ -31,7 +29,17 @@
             <input type="text" id="cep" name="cep" autocomplete="postal-code" required><br><br>
 
             <button id="adicionar_usuario">Enviar Dados</button>
+
+            
+            {% if erro %}
+            <small>
+                <p style="color: red;">{{ erro }}</p>
+            </small>
+            {% endif %}
+       
         </form>
+
+        
 
     
     </body>

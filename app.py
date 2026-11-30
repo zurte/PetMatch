@@ -6,8 +6,6 @@ import os
 caminho_script = os.path.abspath("static/script/script.js")
 
 
-
-
 app = Flask(__name__)
 
 app.secret_key = "petmatch_chave_secreta_2026"
@@ -30,7 +28,7 @@ def index():
 
                return redirect(url_for('index'))
           else:
-                return render_template('formulario_login.html',senha_incorreta="senha incorreta")
+                return render_template('formulario_login.html',senha_incorreta="senha ou usuário incorretos")
 
           
      especie_selecionada = request.args.get('especie','todas')
@@ -70,9 +68,17 @@ def registrar_animal():
 def doacao():
      return render_template("doacao.html")
 
-@app.route("/blog")
-def blog():
-     return render_template("blog.html")
+@app.route("/doar",methods=["POST"])
+def doar():
+     tutor_id = session.get('tutor_id')
+     valor = float(request.form['valor'])
+     forma_transferencia = request.form['tipo_transferencia']
+     if valor <= 0 or forma_transferencia not in ['pix','cartão']:
+          return "dados invalidos",400
+     
+     bd.registrar_doacao(tutor_id,valor,forma_transferencia)
+
+     return render_template('agradecimento.html',mensagem="Obrigado pela sua contribuição!")
 
 @app.route("/adicionar_usuario",methods=["POST"])
 def adicionar_usuario():
@@ -87,9 +93,14 @@ def adicionar_usuario():
           "cep" : request.form["cep"]
      }
 
-     bd.add_usuario(novo_usuario)
+     novo_id = bd.add_usuario(novo_usuario)
 
-     return render_template('index.html')
+     if novo_id is None:
+          return render_template("formulario_registro.html",erro="Email já cadastrado, tente outro.")
+
+     session['tutor_id'] = novo_id
+
+     return redirect(url_for('index'))
 
 @app.route("/adicionar_animal",methods=["POST"])
 def adcionar_animal():
@@ -115,7 +126,7 @@ def adcionar_animal():
 
      bd.add_animal(novo_animal)
 
-     return render_template('formulario_adocao.html', mensagem_sucesso="Animal adicionado com sucesso!")
+     return redirect(url_for('index'))
 
 @app.route('/detalhes_animal/<int:animal_id>')
 def detalhes_animal(animal_id):
@@ -130,7 +141,9 @@ def detalhes_animal(animal_id):
      
      return render_template(f'detalhes_animal.html', animal=animal,tutor=tutor)
 
-
+@app.route('/agradecimento',methods=['POST'])
+def agradecimentos():
+     return render_template('agradecimento.html',mensagem='obrigado por me adotar!!')
 
 if __name__ == "__main__": app.run(debug=True)
 
