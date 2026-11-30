@@ -11,7 +11,6 @@
 <body>
     <div>
         <nav class="navbar" id="navbar-index">
-            <h1>PetMatch</h1>
             <ul>
                 <li><button><a href="/doacao">doação</a></button></li>
                 <li><button id="registrar_animal">Registre um animal</button></li>
@@ -54,9 +53,8 @@
 
         <section class="sessao-especie">
 
-            <h2>{{ nome_especie }}</h2>
-
             {% for animal in animais_por_especie[nome_especie] %}
+            <h2>{{ nome_especie }}</h2>
 
             <form action="{{ url_for('detalhes_animal', animal_id=animal[0]) }}" method="GET">
 
@@ -79,10 +77,6 @@
 
             </form>
 
-            {% else %}
-
-            <p>Nenhum animal dessa espécie disponível no momento.</p>
-
             {% endfor %}
 
         </section>
@@ -93,9 +87,6 @@
 
         {% endif %}
         <p>Não importa o tamanho, a espécie ou a quantidade de patinhas. Todo amor merece uma oportunidade!</p>
-    </div>
-    <div>
-        <button><a href="/blog">blog</a></button>
     </div>
     <script src="{{ url_for('static', filename='script/script.js') }}"></script>
 </body>

@@ -8,8 +8,11 @@
 
     <body>
 
-        <h1>Cadastro de animal para adoção</h1>
-
+        <nav>
+            <ul>
+                <li><button><a href="{{ url_for('index') }}">Voltar ao início</a></button></li>
+            </ul>
+        </nav>
         <form action="/adicionar_animal" method="POST" enctype="multipart/form-data">
 
             <!-- Nome -->

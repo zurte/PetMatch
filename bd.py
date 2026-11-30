@@ -75,18 +75,49 @@ def criar_tabela_animais():
                     castrado BOOLEAN NOT NULL DEFAULT 0 CHECK (castrado IN (0,1))
                     );
                 """)
-                     
+
+def criar_tabela_doacao():
+    conexao = sqlite3.connect('DataBase.db')
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+
+        CREATE TABLE IF NOT EXISTS doacoes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            tutor_id INTEGER NOT NULL,
+            valor DECIMAL(10, 2) NOT NULL,
+            tipo_transferencia TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'aprovado',
+
+            FOREIGN KEY (tutor_id) REFERENCES tutores(id)
+        );
+    """)
+
 def add_usuario(usuario):
 
     conexao = sqlite3.connect("DataBase.db")
     cursor = conexao.cursor()
 
+    email = usuario['email'].strip().lower()
+
+    cursor.execute("SELECT id FROM tutores WHERE email = ?", (email,))
+
+    existente = cursor.fetchone()
+
+    if existente:
+        conexao.close()
+        return None
+
     dados = (usuario["nome"], usuario["cpf"],usuario["email"],usuario["cep"],usuario["telefone"], senha_hash(usuario["senha"]))
 
     cursor.execute("insert into tutores (nome, cpf, email, cep, numero, senha) values(?,?,?,?,?,?)",dados)
 
+    novo_id = cursor.lastrowid
+
     conexao.commit()
     conexao.close()
+
+    return novo_id
 
 def add_animal(animal):
     conexao = sqlite3.connect("DataBase.db")
@@ -269,15 +300,19 @@ def autenticar(email, senha):
                     WHERE email = ?
                     """,(email,))
     
-    usuario = cursor.fetchall()
+    usuario = cursor.fetchone()
     cursor.close()
     conexao.close()
+    
 
-    if usuario is None:
+    if usuario is None or len(usuario) == 0:
         return None
 
-    usuario_id, senha_hash = usuario[0]
+    if len(usuario) == 1:
+        usuario = usuario[0]
 
+    print(usuario)
+    usuario_id, senha_hash = usuario
 
     if not senha_check(senha_hash,senha):
         return None
@@ -310,9 +345,18 @@ def buscar_tutor(tutor_id):
     "telefone": tutor[0][5]
     }
 
+def registrar_doacao(tutor_id, valor, forma_transferencia):
+    conexao = sqlite3.connect('DataBase.db')
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+                    INSERT INTO doacoes (tutor_id, valor, tipo_transferencia, status)
+                    VALUES (?, ?, ?, 'aprovado')
+                    """, (tutor_id, valor, forma_transferencia))
+
+    conexao.commit()
+    conexao.close()
 
 criar_tabela_usuario()
 criar_tabela_animais()
-
-
-
+criar_tabela_doacao()

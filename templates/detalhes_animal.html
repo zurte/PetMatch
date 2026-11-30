@@ -8,8 +8,8 @@
     <body>
         <div>
             <nav>
-                <h1>Será que fomos feitos um para o outro?</h1>
                 <ul>
+                    <li><button><a href="{{ url_for('index') }}">Voltar ao início</a></button></li>
                     <li><button><a href="/doacao">doação</a></button></li>
                 </ul>
             </nav>
@@ -31,7 +31,7 @@
                 minhas necessidades e me ofereça muito carinho.</h2>
         </div>
         <section>
-            <form action="#" method="POST">
+            <form action="/agradecimento" method="POST">
                 <input type="hidden" name="animal_id" value="{{ animal.id }}">
 
                 <label for="nome">Nome:</label>
@@ -49,11 +49,7 @@
                 <label for="cep">Cep:</label>
                 <input type="text" id="cep" name="cep" value="{{tutor.cep}}" required><br>  
                 <button type="submit">Enviar</button>
-                
             </form>
         </section>
-        
-
-        
     </body> 
 </html>
