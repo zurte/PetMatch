@@ -36,12 +36,19 @@ body{
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+    overflow-x:hidden;
+}
+a{
+    color: black;
+    text-decoration: None;
 }
 input, textarea, select {
     cursor: url("../img/pata_esquerda.png") 12 12, text;
 }
 ol, ul {
+    display: flex;
     list-style: none;
+    justify-content: center;
 }
 blockquote, q {
     quotes: none;
@@ -58,13 +65,6 @@ table {
 *button{
     border-radius: 12px;
 }
-/*Botões Blog*/
-button [href="/doacao"]{
-    padding: 20px;
-    background: transparent;
-    border: none;
-   
-}
 /*Form*/
 #formulario_usuario {
     background-color: white;
@@ -73,12 +73,6 @@ button [href="/doacao"]{
     border-radius: 25px;
     padding: 20px
 }
-
-button[type="submit"]{
-    border-radius: 12px;
-    text-align: center;
-}
-
 /*login*/
 form {
     background-color: white;
@@ -95,22 +89,59 @@ button#redirecionar{
     display: block ;
     margin: 0 auto;
 }
-/*adocao*/
-
-
-
-
-
-
-
-
-
-
-
 /*Index*/
 .navbar ul{
     display: flex;
     flex-direction: row;
-    gap: 1210px;
+    gap: 1000px;
+}
+navbar li[adocao]{
+    height: 250px;
+    width: 250px;
+}
+.card-animal img{
+    border-radius: 12px;
+    max-width: 100%;
+    height: fit-content;
+}
+.card-animal h3{
+    text-align: center;
+    font-size: larger;
+}
+.card-animal h2{
+    font-size: medium;
+    background-color: transparent;
+}
+.card-animal h3{
+    font-size: medium;
+    background-color: transparent;
+}
+.card-animal p{
+    font-size: medium;
+    background-color: transparent;
+}    
+.card-animal button[type="submit"]{
+    width: 100%;
+}
+.sessao-especie h2{
+    background-color: white;
+    text-align: center;
+    font-size: larger;
+}
+h2, h3, p{
+    background-color: gray;
+}
+/*Detalhes animal*/
+.conteiner-animal{
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    background-color: white
 }
 
+.detalhe-animal{
+    margin: 0 0 6px;
+    font-size: large;
+    text-transform: capitalize;
+    background-color: transparent;
+}
