@@ -64,6 +64,10 @@ button [href="/doacao"]{
     border: none;
    
 }
+button[type="submit"]{
+    border-radius: 12px;
+    text-align: center;
+}
 /*Form*/
 #formulario_usuario {
     background-color: white;
@@ -72,12 +76,6 @@ button [href="/doacao"]{
     border-radius: 25px;
     padding: 20px
 }
-
-button[type="submit"]{
-    border-radius: 12px;
-    text-align: center;
-}
-
 /*login*/
 form {
     background-color: white;
@@ -94,22 +92,58 @@ button#redirecionar{
     display: block ;
     margin: 0 auto;
 }
-/*adocao*/
-
-
-
-
-
-
-
-
-
-
-
 /*Index*/
 .navbar ul{
     display: flex;
     flex-direction: row;
     gap: 1210px;
 }
+.navbar li[adocao]{
+    height: 250px;
+    width: 250px;
+}
+.card-animal img{
+    border-radius: 12px;
+    max-width: 100%;
+    height: fit-content;
+    width:fit-content;
+}
+.card-animal h3{
+    text-align: center;
+    font-size: larger;
+}
+.card-animal h3{
+    font-size: xx-large;
+    background-color: transparent;
+}
+.card-animal p{
+    font-size: medium;
+    background-color: transparent;
+}    
+.card-animal button[type="submit"]{
+    width: 100%;
+}
+.sessao-especie h2{
+    background-color: white;
+    text-align: center;
+    font-size: larger;
+}
+.Index h2, h3, p{
+    background-color: gray;
+    font-size: medium;
+    text-transform: capitalize;
+}
+/*Detalhes animal*/
+.conteiner-animal{
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    background-color: white;
+}
 
+.detalhe-animal p{
+    margin: 0 0 6px;
+    font-size: large;
+    text-transform: capitalize;
+    background-color: transparent;
+}
