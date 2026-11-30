@@ -2,7 +2,7 @@
 <html lang="pt-BR">
     <head>
         <meta charset="UTF-8">
-        <title>Formulário com Flask</title>
+        <title>PetMtach-login</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
         
     </head>
@@ -16,7 +16,8 @@
 
             <label for="senha">Senha:</label><br>
             <input type="password" id="senha" name="senha" required><br><br>
-            <small> {% if senha_incorreta %}
+            <small> 
+                {% if senha_incorreta %}
                         {{senha_incorreta}}
                     {% endif %}        
             </small><br>

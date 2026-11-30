@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br"> 
+    <head> 
+        <meta charset="UTF-8">
+        <title>Obrigado!!</title> 
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head> 
+    <body>
+        <nav>
+            <ul>
+                <li><button><a href="/doacao">doação</a></button></li>
+            </ul>
+        </nav>
+        <div>
+            <form action="/index">
+                <h2>{{mensagem}}</h2>
+                <button type="submit">Voltar ao Inicio</button>
+            </form>
+        </div>
+    </body>
+</html>
